@@ -128,12 +128,15 @@
 	services.dnsmasq.enable = config.modules.virtualization;
 
 	system.activationScripts.virtNetworkDefault = lib.mkIf config.modules.virtualization
-		''
-			if [ ! -f /var/lib/nixos-once/virt-net-default ]; then
-				mkdir -p /var/lib/nixos-once
+		''dir="/var/lib/nixos-once"
+			file="''${dir}/virtNetworkDefault"
+
+			if [ ! -f "$file" ]; then
+				mkdir -p "$dir"
+
 				${pkgs.libvirt}/bin/virsh net-start default || true
 				${pkgs.libvirt}/bin/virsh net-autostart default || true
-				touch /var/lib/nixos-once/virt-net-default
-			fi
-		'';
+
+				touch "$file"
+			fi'';
 }
