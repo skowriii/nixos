@@ -35,13 +35,18 @@ in
 		stateVersion = "26.11";
 		activation = {
 			spotifyPrefs = lib.mkIf osConfig.modules.spotify (
-				config.lib.dag.entryAfter ["writeBoundary"] ''
-					mkdir -p "$HOME/.config/spotify"
+				config.lib.dag.entryAfter ["writeBoundary"]
+				''mkdir -p "$HOME/.config/spotify"
 
 					if ! grep -q "^storage.size=4096$" "$HOME/.config/spotify/prefs" 2>/dev/null; then
 						echo "storage.size=4096" >> "$HOME/.config/spotify/prefs"
-					fi
-				''
+					fi''
+			);
+			footServerSocket = lib.mkIf osConfig.programs.foot.enable (
+				config.lib.dag.entryAfter ["writeBoundary"]
+					''if ! ${pkgs.systemd}/bin/systemctl --user is-enabled --quiet foot-server.socket; then
+							${pkgs.systemd}/bin/systemctl --user enable --now foot-server.socket
+						fi''
 			);
 		};
 		file = {
