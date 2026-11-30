@@ -28,6 +28,10 @@
 			url = "github:Kahnix/jagex-launcher-nix/nixpkgs-runelite";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
+		wayland-pipewire-idle-inhibit = {
+			url = "github:rafaelrc7/wayland-pipewire-idle-inhibit";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
 	};
 
 	outputs = inputs@{ self, nixpkgs, ... }: {

@@ -1,4 +1,4 @@
-{ config, osConfig, pkgs, globals, lib, ... }:
+{ config, osConfig, pkgs, globals, lib, inputs, ... }:
 
 let
 	qtCommonSettings = {
@@ -27,6 +27,8 @@ let
 	};
 in
 {
+	imports = [inputs.wayland-pipewire-idle-inhibit.homeModules.default];
+
 	home = {
 		username = "skowriii";
 		homeDirectory = "/home/skowriii";
@@ -217,17 +219,6 @@ in
 				};
 				Install.WantedBy = ["graphical-session.target" "hyprland-session.target"];
 			};
-			sway-audio-idle-inhibit = {
-				Unit = {
-					Description = "Launch sway-audio-idle-inhibit on Hyprland start";
-					After = ["graphical-session.target" "hyprland-session.target"];
-				};
-				Service = {
-					Type = "exec";
-					ExecStart = "${pkgs.sway-audio-idle-inhibit}/bin/sway-audio-idle-inhibit";
-				};
-				Install.WantedBy = ["graphical-session.target" "hyprland-session.target"];
-			};
 			check-kernel-version = {
 				Unit = {
 					Description = "Check kernel version every hour";
@@ -306,13 +297,23 @@ in
 		style.package = pkgs.darkly;
 	};
 
-	services.spotifyd = lib.mkIf osConfig.modules.spotify {
-		enable = true;
-		settings = {
-			global = {
-				zeroconf_port = 9385;
-				bitrate = 96;
-				initial_volume = 70;
+	services = {
+		spotifyd = lib.mkIf osConfig.modules.spotify {
+			enable = true;
+			settings = {
+				global = {
+					zeroconf_port = 9385;
+					bitrate = 96;
+					initial_volume = 70;
+				};
+			};
+		};
+		wayland-pipewire-idle-inhibit = {
+			enable = true;
+			systemdTarget = "hyprland-session.target";
+			settings = {
+				idle_inhibitor = "wayland";
+				node_blacklist = [{ name = "spotify"; }];
 			};
 		};
 	};

@@ -20,7 +20,6 @@
 
 			# Idle daemon
 			hypridle
-			sway-audio-idle-inhibit # fix zen not inhibiting hypridle
 
 			quickshell
 
