@@ -1,0 +1,32 @@
+[all_follow]
+nixpkgs = "nixpkgs"
+
+[inputs]
+
+[inputs.home-manager]
+url = "github:nix-community/home-manager"
+
+[inputs.jagex-launcher]
+url = "github:Kahnix/jagex-launcher-nix/nixpkgs-runelite"
+
+[inputs.nix-index-database]
+url = "github:nix-community/nix-index-database"
+
+[inputs.nixpkgs]
+url = "https://channels.nixos.org/nixos-unstable-small/nixexprs.tar.xz"
+
+[inputs.sops-nix]
+url = "github:Mic92/sops-nix"
+
+[inputs.spicetify-nix]
+url = "github:Gerg-L/spicetify-nix"
+
+[inputs.wayland-pipewire-idle-inhibit]
+url = "github:rafaelrc7/wayland-pipewire-idle-inhibit"
+
+[inputs.zen-browser]
+url = "github:0xc000022070/zen-browser-flake"
+follows = { home-manager = "home-manager" }
+
+[tack]
+recomposable = true
