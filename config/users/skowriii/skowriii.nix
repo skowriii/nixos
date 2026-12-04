@@ -1,7 +1,11 @@
 { pkgs, ... }: {
-	users.users.skowriii = {
-		isNormalUser = true;
-		extraGroups = ["wheel" "video" "audio" "input" "networkmanager"];
-		shell = pkgs.zsh;
+	users = {
+		users.skowriii = {
+			isNormalUser = true;
+			group = "skowriii";
+			extraGroups = ["wheel" "video" "audio" "input" "networkmanager"];
+			shell = pkgs.zsh;
+		};
+		groups.skowriii = {};
 	};
 }

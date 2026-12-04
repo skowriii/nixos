@@ -110,7 +110,7 @@
 		age = "-";
 		mode = "0644";
 		user = "skowriii";
-		group = "users";
+		group = "skowriii";
 		argument = ''
 {
 	"workspace": {
