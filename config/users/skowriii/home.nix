@@ -77,9 +77,9 @@ in
 			".local/bin/sscli".source =
 				config.lib.file.mkOutOfStoreSymlink
 					"${globals.rootDirectory}/Projects/Applications/QML/ss/Scripts/sscli/sscli.sh";
-			".tmux.conf".source = lib.mkIf osConfig.modules.tmux (
-					config.lib.file.mkOutOfStoreSymlink "${globals.dotfilesDirectory}/home/.tmux.conf"
-				);
+			".tmux.conf" = lib.mkIf osConfig.modules.tmux {
+					source = config.lib.file.mkOutOfStoreSymlink "${globals.dotfilesDirectory}/home/.tmux.conf";
+				};
 			".password-store".source =
 				config.lib.file.mkOutOfStoreSymlink "${globals.rootDirectory}/.password-store";
 			".local/bin/tresolution".source =
