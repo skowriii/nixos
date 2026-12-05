@@ -64,8 +64,6 @@ in
 				config.lib.file.mkOutOfStoreSymlink "${globals.dotfilesDirectory}/home/.gitconfig";
 			".local/bin/change-brightness".source =
 				config.lib.file.mkOutOfStoreSymlink "${globals.dotfilesDirectory}/home/.local/bin/change-brightness.sh";
-			".local/bin/pwall".source =
-				config.lib.file.mkOutOfStoreSymlink "${globals.rootDirectory}/Projects/Tools/Bash/PauseWallpaper/pwall.sh";
 			".task".source =
 				config.lib.file.mkOutOfStoreSymlink "${globals.rootDirectory}/.task";
 			".zsh".source =
