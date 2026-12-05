@@ -4,6 +4,8 @@
 	networking = {
 		hostName = "skurwiii";
 		firewall.enable = true;
+		nameservers = ["1.1.1.1" "1.0.0.1"];
+		dhcpcd.extraConfig = "nohook resolv.conf";
 		networkmanager = {
 			enable = true;
 			ensureProfiles = {
