@@ -87,6 +87,11 @@
 			HandleLidSwitchDocked = "ignore";
 		};
 		upower.enable = true;
+		journald.settings.Journal = {
+			SystemMaxUse = "500M";
+			RuntimeMaxUse = "100M";
+			MaxRetentionSec = "3day";
+		};
 	};
 
 	systemd = {
