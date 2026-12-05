@@ -6,7 +6,7 @@
 	sops = {
 		defaultSopsFile = ./secrets/secrets.yaml;
 		defaultSopsFormat = "yaml";
-		age.keyFile = "/var/lib/sops-nix/keys.txt";
+		age.keyFile = "/home/skowriii/.config/sops/age/keys.txt";
 		secrets = {
 			networkmanager_freewifi_psk.key = "networkmanager_env/FREEWIFI_PSK";
 			silverbullet_sb_user.key = "silverbullet_env/SB_USER";
@@ -17,7 +17,7 @@
 			"networkmanager.env".content = "FREEWIFI_PSK=${config.sops.placeholder.networkmanager_freewifi_psk}";
 			"silverbullet.env".content = ''
 				SB_METRICS_PORT=5118
-				SB_USER=${config.sops.placeholder.silverbullet_sb_user};
+				SB_USER=${config.sops.placeholder.silverbullet_sb_user}
 			'';
 			"spotdl.env" = {
 				owner = "skowriii";
