@@ -32,6 +32,13 @@
 			url = "github:rafaelrc7/wayland-pipewire-idle-inhibit";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
+		ss = {
+			url = "github:skowriii/ss/v2026.12.10.1";
+			inputs = {
+				nixpkgs.follows = "nixpkgs";
+				home-manager.follows = "home-manager";
+			}
+		};
 	};
 
 	outputs = inputs@{ self, nixpkgs, ... }: {
