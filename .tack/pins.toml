@@ -28,5 +28,9 @@ url = "github:rafaelrc7/wayland-pipewire-idle-inhibit"
 url = "github:0xc000022070/zen-browser-flake"
 follows = { home-manager = "home-manager" }
 
+[inputs.ss]
+url = "github:skowriii/ss"
+follows = { home-manager = "home-manager" }
+
 [tack]
 recomposable = true

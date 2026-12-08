@@ -27,7 +27,10 @@ let
 	};
 in
 {
-	imports = [inputs.wayland-pipewire-idle-inhibit.homeModules.default];
+	imports = [
+		inputs.wayland-pipewire-idle-inhibit.homeModules.default
+		inputs.ss.homeModules.default
+	];
 
 	home = {
 		username = "skowriii";
@@ -72,9 +75,6 @@ in
 				config.lib.file.mkOutOfStoreSymlink "${globals.dotfilesDirectory}/home/.zshrc";
 			".zshenv".source =
 				config.lib.file.mkOutOfStoreSymlink "${globals.dotfilesDirectory}/home/.zshenv";
-			".local/bin/sscli".source =
-				config.lib.file.mkOutOfStoreSymlink
-					"${globals.rootDirectory}/Projects/Applications/QML/ss/Scripts/sscli/sscli.sh";
 			".tmux.conf" = lib.mkIf osConfig.modules.tmux {
 					source = config.lib.file.mkOutOfStoreSymlink "${globals.dotfilesDirectory}/home/.tmux.conf";
 				};
@@ -135,10 +135,6 @@ in
 			};
 			bleachbit = {
 				source = config.lib.file.mkOutOfStoreSymlink "${globals.dotfilesDirectory}/home/.config/bleachbit";
-				force = true;
-			};
-			"quickshell/ss" = {
-				source = config.lib.file.mkOutOfStoreSymlink "${globals.rootDirectory}/Projects/Applications/QML/ss";
 				force = true;
 			};
 			nvim = lib.mkIf osConfig.modules.neovim {
@@ -210,18 +206,6 @@ in
 					Type = "oneshot";
 					ExecStart = "%h/.local/bin/change-brightness";
 				};
-			};
-			ss = {
-				Unit = {
-					Description = "Launch \"ss\" Quickshell configuration in \"no-duplicate\" mode";
-					After = ["graphical-session.target" "hyprland-session.target"];
-				};
-				Service = {
-					Type = "exec";
-					ExecStart = "%h/.local/bin/sscli s -n";
-					KillMode = "process";
-				};
-				Install.WantedBy = ["graphical-session.target" "hyprland-session.target"];
 			};
 			check-kernel-version = {
 				Unit = {
@@ -299,6 +283,25 @@ in
 		qt5ctSettings = qtCommonSettings;
 		qt6ctSettings = qtCommonSettings;
 		style.package = pkgs.darkly;
+	};
+
+	programs.ss = {
+		enable = true;
+		systemdService = true;
+		options = {
+			windowTitle.enabled = false;
+			general = {
+				font.family = "Inter";
+				settingsButton = false;
+			};
+			powerMenu = {
+				button = false;
+				lock.askForConfirmation = false;
+				sleep.askForConfirmation = false;
+			};
+			statusBar.autoHide = true;
+			workspaces.hideEmpty = true;
+		};
 	};
 
 	services = {

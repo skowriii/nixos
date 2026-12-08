@@ -6,6 +6,7 @@
     "nixpkgs": "https://channels.nixos.org/nixos-unstable-small/nixexprs.tar.xz",
     "sops-nix": "github:Mic92/sops-nix",
     "spicetify-nix": "github:Gerg-L/spicetify-nix",
+    "ss": "github:skowriii/ss",
     "wayland-pipewire-idle-inhibit": "github:rafaelrc7/wayland-pipewire-idle-inhibit",
     "zen-browser": "github:0xc000022070/zen-browser-flake"
   },
@@ -59,6 +60,15 @@
     "rev": "c0113b3f4453fa7fce07ca27f881dce2669de2db",
     "narHash": "sha256-jvgVTooJlBasvZwsf8sRKxs9/OYAa8tpRJgW92SffKI=",
     "lastModified": 1796120470,
+    "public": true
+  },
+  "ss": {
+    "type": "github",
+    "owner": "skowriii",
+    "repo": "ss",
+    "rev": "f8c6ebc50967704550f539739d2631904d2997f8",
+    "narHash": "sha256-DJn/hvffRojgJR4e9S8E4u6UXfpKC+X8xEv69RF8pUs=",
+    "lastModified": 1796765587,
     "public": true
   },
   "wayland-pipewire-idle-inhibit": {
