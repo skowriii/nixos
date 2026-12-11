@@ -15,17 +15,13 @@
 		};
 		templates = {
 			"networkmanager.env".content = "FREEWIFI_PSK=${config.sops.placeholder.networkmanager_freewifi_psk}";
-			"silverbullet.env".content = ''
-				SB_METRICS_PORT=5118
-				SB_USER=${config.sops.placeholder.silverbullet_sb_user}
-			'';
+			"silverbullet.env".content = ''SB_METRICS_PORT=5118
+SB_USER=${config.sops.placeholder.silverbullet_sb_user}'';
 			"spotdl.env" = {
 				owner = "skowriii";
 				group = "skowriii";
-				content = ''
-					SPOTDL_CLIENT_ID=${config.sops.placeholder.spotdl_client_id}
-					SPOTDL_CLIENT_SECRET=${config.sops.placeholder.spotdl_client_secret}
-				'';
+				content = ''SPOTDL_CLIENT_ID=${config.sops.placeholder.spotdl_client_id}
+SPOTDL_CLIENT_SECRET=${config.sops.placeholder.spotdl_client_secret}'';
 			};
 		};
 	};
