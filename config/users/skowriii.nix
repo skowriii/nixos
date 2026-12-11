@@ -19,4 +19,5 @@
 		};
 		groups.skowriii = {};
 	};
+	environment.localBinInPath = true;
 }
