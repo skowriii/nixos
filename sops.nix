@@ -21,7 +21,7 @@
 			'';
 			"spotdl.env" = {
 				owner = "skowriii";
-				group = "users";
+				group = "skowriii";
 				content = ''
 					SPOTDL_CLIENT_ID=${config.sops.placeholder.spotdl_client_id}
 					SPOTDL_CLIENT_SECRET=${config.sops.placeholder.spotdl_client_secret}
