@@ -30,6 +30,7 @@ follows = { home-manager = "home-manager" }
 
 [inputs.ss]
 url = "github:skowriii/ss"
+# url = "path:/personal/Projects/Applications/QML/ss"
 follows = { home-manager = "home-manager" }
 
 [tack]

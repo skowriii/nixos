@@ -66,9 +66,9 @@
     "type": "github",
     "owner": "skowriii",
     "repo": "ss",
-    "rev": "f8c6ebc50967704550f539739d2631904d2997f8",
-    "narHash": "sha256-DJn/hvffRojgJR4e9S8E4u6UXfpKC+X8xEv69RF8pUs=",
-    "lastModified": 1796765587,
+    "rev": "3a0c4a1c8c23e6b845a0ff8a1d6bf1864bb2dc65",
+    "narHash": "sha256-osmdLtGXCLpCUK17LNlmo8F+bwU2Us4nd527BFU49oY=",
+    "lastModified": 1796934328,
     "public": true
   },
   "wayland-pipewire-idle-inhibit": {
