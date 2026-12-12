@@ -76,6 +76,7 @@ let
 	sync-favorites = pkgs.writeShellScriptBin "sync-favorites"
 	''SF_SAVED_LOCATION="/mnt/music/saved"
 SF_SAVED_FILE="saved.m3u8";
+SF_SAVED_NEW="saved-new.m3u8";
 source "${config.sops.templates."spotdl.env".path}"
 
 function log()
@@ -89,7 +90,8 @@ if [[ ! -d "$SF_SAVED_LOCATION" ]]; then
 fi
 
 log "moving into \"''${SF_SAVED_LOCATION}\"..."
-cd "$SF_SAVED_LOCATION"
+cd "$SF_SAVED_LOCATION" || exit 1
+rm -f -- "$SF_SAVED_NEW" || exit 1
 
 log "syncing saved..."
 if ${pkgs.spotdl}/bin/spotdl \
@@ -100,7 +102,7 @@ if ${pkgs.spotdl}/bin/spotdl \
 	--threads 1 \
 	--save-file saved.spotdl \
 	--preload \
-	--m3u "''${SF_SAVED_FILE}.new" \
+	--m3u "$SF_SAVED_NEW" \
 	--playlist-retain-track-cover \
 	--generate-lrc \
 	--create-skip-file \
@@ -108,14 +110,13 @@ if ${pkgs.spotdl}/bin/spotdl \
 	--headless \
 	sync saved "$@"
 then
-	log "syncing successful!"
-
-	if [[ -f "''${SF_SAVED_FILE}.new" ]]; then
-		log "replacing \"''${SF_SAVED_FILE}\" with \"''${SF_SAVED_FILE}.new\"..."
-		rm "''${SF_SAVED_FILE}"
-		mv "''${SF_SAVED_FILE}.new" "''${SF_SAVED_FILE}"
+	if [[ ! -f "$SF_SAVED_NEW" ]]; then
+		log "SpotDL did not create $SF_SAVED_NEW"
+		exit 1
 	fi
 
+	mv -f -- "$SF_SAVED_NEW" "$SF_SAVED_FILE" || exit 1
+	log "syncing successful!"
 	exit 0
 else
 	log "syncing failed!"
