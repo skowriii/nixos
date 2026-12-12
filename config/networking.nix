@@ -14,7 +14,8 @@
 						connection = {
 							id = "freewifi";
 							type = "wifi";
-							interface-name = "wlp2s0";
+							autoconnect = true;
+							autoconnect-priority = 10;
 						};
 						wifi = {
 							mode = "infrastructure";
