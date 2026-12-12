@@ -74,59 +74,51 @@ let
 		web_gui_location = null;
 	});
 	sync-favorites = pkgs.writeShellScriptBin "sync-favorites"
-	''SF_FAVORITES_LOCATION="/mnt/music/Favorites"
+	''SF_SAVED_LOCATION="/mnt/music/saved"
 SF_SAVED_FILE="saved.m3u8";
-SPOTDL_CLIENT_ID="$(< "${config.sops.templates."spotdl.env".path}")"
-SPOTDL_CLIENT_SECRET="$(< "${config.sops.templates."spotdl.env".path}")"
+source "${config.sops.templates."spotdl.env".path}"
 
 function log()
 {
 	echo "[sync-favorites] $@"
 }
 
-if [[ ! -d "$SF_FAVORITES_LOCATION" ]]; then
-	log "\"''${SF_FAVORITES_LOCATION}\" doesn't exist! creating..."
-	mkdir "$SF_FAVORITES_LOCATION"
+if [[ ! -d "$SF_SAVED_LOCATION" ]]; then
+	log "\"''${SF_SAVED_LOCATION}\" doesn't exist! creating..."
+	mkdir "$SF_SAVED_LOCATION"
 fi
 
-log "moving into \"''${SF_FAVORITES_LOCATION}\"..."
-cd "$SF_FAVORITES_LOCATION"
-
-if [[ -f "$SF_SAVED_FILE" ]]; then
-	log "backing up \"''${SF_SAVED_FILE}\"..."
-	mv "$SF_SAVED_FILE" "''${SF_SAVED_FILE}.bak"
-fi
+log "moving into \"''${SF_SAVED_LOCATION}\"..."
+cd "$SF_SAVED_LOCATION"
 
 log "syncing saved..."
-if ${pkgs.spotdl}/bin/spotdl --client-id "$SPOTDL_CLIENT_ID" \
+if ${pkgs.spotdl}/bin/spotdl \
+	--client-id "$SPOTDL_CLIENT_ID" \
 	--client-secret "$SPOTDL_CLIENT_SECRET" \
 	--user-auth \
 	--simple-tui \
 	--threads 1 \
 	--save-file saved.spotdl \
 	--preload \
-	--m3u "$SF_SAVED_FILE" \
+	--m3u "''${SF_SAVED_FILE}.new" \
 	--playlist-retain-track-cover \
 	--generate-lrc \
 	--create-skip-file \
 	--respect-skip-file \
-	sync saved
+	--headless \
+	sync saved "$@"
 then
 	log "syncing successful!"
 
-	if [[ -f "''${SF_SAVED_FILE}.bak" ]]; then
-		log "removing \"''${SF_SAVED_FILE}.bak\"..."
-		rm "''${SF_SAVED_FILE}.bak"
+	if [[ -f "''${SF_SAVED_FILE}.new" ]]; then
+		log "replacing \"''${SF_SAVED_FILE}\" with \"''${SF_SAVED_FILE}.new\"..."
+		rm "''${SF_SAVED_FILE}"
+		mv "''${SF_SAVED_FILE}.new" "''${SF_SAVED_FILE}"
 	fi
 
 	exit 0
 else
 	log "syncing failed!"
-
-	if [[ -f "''${SF_SAVED_FILE}.bak" ]]; then
-		log "restoring \"''${SF_SAVED_FILE}\"..."
-		mv "''${SF_SAVED_FILE}.bak" "$SF_SAVED_FILE"
-	fi
 
 	exit 1
 fi'';
