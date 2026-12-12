@@ -2,7 +2,18 @@
 
 {
 	programs = {
-		bash.enable = true;
+		bash = {
+			enable = true;
+			enableLsColors = true;
+			shellAliases = {
+				ls = "ls -la";
+				vim = "nvim";
+			};
+			shellInit = ''
+				export EDITOR='nvim'
+				export NH_FLAKE='/home/skowriii/nixos#skurwiii'
+			'';
+		};
 		nh.enable = true;
 	};
 
