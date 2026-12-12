@@ -25,7 +25,11 @@
 							key-mgmt = "wpa-psk";
 							psk = "\${FREEWIFI_PSK}";
 						};
-						ipv4 = { method = "auto"; };
+						ipv4 = {
+							method = "auto";
+							dns = "1.1.1.1;1.0.0.1;";
+							ignore-auto-dns = true;
+						};
 						ipv6 = {
 							addr-gen-mode = "default";
 							method = "auto";
