@@ -118,10 +118,10 @@
 					src = "${pkgs.fetchFromGitHub {
 						owner = "skowriii";
 						repo = "goToSong";
-						tag = "v2026.12.13.1";
-						hash = "sha256-Pg4Mhut62cZlXIE5/yUP5UYCPcQlh32nH9Kqkst1NbA=";
+						tag = "v2026.12.14.1";
+						hash = "sha256-sifXyKW0/OTsZtviVYJfBw5SlLl5xFsXMTpjAtiBM0s=";
 					}}/dist";
-					name = "go-to-song.js";
+					name = "goToSong.js";
 				}
 			];
 		};
