@@ -312,6 +312,7 @@ in
 					zeroconf_port = 9385;
 					bitrate = 96;
 					initial_volume = 70;
+					use_mpris = true;
 				};
 			};
 		};
