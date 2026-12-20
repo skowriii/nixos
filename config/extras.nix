@@ -96,10 +96,6 @@
 	};
 
 	programs = {
-		obs-studio = lib.mkIf config.modules.obs {
-			enable = true;
-			plugins = with pkgs.obs-studio-plugins; [obs-pipewire-audio-capture obs-vaapi];
-		};
 		spicetify = lib.mkIf config.modules.spotify {
 			enable = true;
 			enabledExtensions = with inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.system}.extensions; [

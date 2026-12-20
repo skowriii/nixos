@@ -51,7 +51,6 @@
 		docker = true;
 		easyeffects = false;
 		neovim = true;
-		obs = true;
 		opentabletdriver = false;
 		spotify = true;
 		tmux = true;

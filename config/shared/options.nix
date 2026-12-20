@@ -10,7 +10,6 @@
 		docker = lib.mkEnableOption "Docker";
 		easyeffects = lib.mkEnableOption "EasyEffects";
 		neovim = lib.mkEnableOption "NeoVim";
-		obs = lib.mkEnableOption "OBS";
 		opentabletdriver = lib.mkEnableOption "OpenTabletDriver";
 		spotify = lib.mkEnableOption "Spotify";
 		tmux = lib.mkEnableOption "tmux";

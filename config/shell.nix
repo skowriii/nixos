@@ -36,6 +36,7 @@
 		taskwarrior3
 		tealdeer
 		wget
+		wl-screenrec
 		zip
 	];
 }
