@@ -57,7 +57,7 @@
 		virtualization = false;
 		wine = true;
 		osu-lazer = false;
-		minecraft = false;
+		minecraft = true;
 		osrs = false;
 	};
 }
