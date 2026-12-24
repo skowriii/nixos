@@ -75,6 +75,8 @@
 
 			# Notifications
 			libnotify
+
+			discord
 		];
 		variables = with pkgs; {
 			GSETTINGS_SCHEMA_DIR =
